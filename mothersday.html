@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fad2e1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>С Днём Матери 💐</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    min-height: 100dvh; /* корректно на мобильных с адресной строкой */
+    background: linear-gradient(135deg, #fde2e4 0%, #fad2e1 30%, #e2ece9 70%, #bee1e6 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    position: relative;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 40px 32px;
+    max-width: 720px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(200, 150, 180, 0.25);
+    animation: fadeUp 1.2s ease both;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+    color: #b56576;
+    margin-bottom: 15px;
+    line-height: 1.25;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 5px rgba(255, 200, 220, 0.5); }
+    to   { text-shadow: 0 0 25px rgba(255, 150, 190, 0.9); }
+  }
+
+  .heart {
+    display: inline-block;
+    animation: beat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25%      { transform: scale(1.25); }
+    50%      { transform: scale(1.05); }
+  }
+
+  .subtitle {
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+    color: #6d6875;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  /* Кнопки — тач-дружелюбные (мин. 44px высота) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 13px 26px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ffafcc, #ffc8dd);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    box-shadow: 0 8px 20px rgba(255, 175, 204, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Hover-эффекты только на устройствах с мышью */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 14px 30px rgba(255, 175, 204, 0.7);
+    }
+  }
+
+  /* Нажатие работает везде */
+  .btn:active { transform: scale(0.96); }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, #bde0fe, #cdb4db);
+    box-shadow: 0 8px 20px rgba(180, 160, 220, 0.4);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover { box-shadow: 0 14px 30px rgba(180, 160, 220, 0.6); }
+  }
+
+  /* Секции интерактива */
+  .section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(181, 101, 118, 0.25);
+  }
+
+  .section h2 {
+    font-size: clamp(1.05rem, 4vw, 1.3rem);
+    color: #9d5c6d;
+    margin-bottom: 14px;
+    font-weight: normal;
+  }
+
+  /* Генератор комплиментов */
+  .compliment-box {
+    min-height: 64px;
+    padding: 16px;
+    background: rgba(255, 240, 245, 0.6);
+    border-radius: 18px;
+    color: #6d6875;
+    font-size: clamp(0.92rem, 3.4vw, 1.05rem);
+    line-height: 1.55;
+    transition: opacity 0.4s ease;
+    margin-bottom: 14px;
+  }
+
+  .compliment-box.fade { opacity: 0; }
+
+  /* Дерево любви */
+  .tree-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+    min-height: 70px;
+  }
+
+  .leaf {
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    animation: pop 0.5s ease both;
+    display: inline-block;
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(0) rotate(-45deg); opacity: 0; }
+    70%  { transform: scale(1.3) rotate(10deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  /* Игра */
+  .game-area {
+    position: relative;
+    height: 200px;
+    background: rgba(255, 240, 245, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 2px dashed rgba(255, 175, 204, 0.4);
+    touch-action: none; /* важно: не скроллить при игре */
+  }
+
+  .game-score {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 0.9rem;
+    color: #9d5c6d;
+    font-weight: bold;
+    z-index: 5;
+    background: rgba(255,255,255,0.75);
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .heart-target {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    animation: floatUp 3s linear forwards;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.15s;
+    /* Большая зона клика для пальца */
+    padding: 6px;
+    margin: -6px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .heart-target:hover { transform: scale(1.2); }
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-240px); opacity: 0; }
+  }
+
+  /* Модалка-открытка */
+  .card-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(80, 50, 70, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 100;
+    padding: 16px;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .card-modal.open { opacity: 1; pointer-events: auto; }
+
+  .card-inner {
+    background: linear-gradient(135deg, #fff5f7, #ffe8f0);
+    padding: 40px 28px;
+    border-radius: 22px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(150, 100, 130, 0.4);
+    transform: scale(0.85) rotate(-3deg);
+    transition: transform 0.45s cubic-bezier(.2,.8,.3,1.4);
+    position: relative;
+    border: 2px solid rgba(255, 175, 204, 0.4);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .card-modal.open .card-inner { transform: scale(1) rotate(0); }
+
+  .card-inner h3 {
+    color: #b56576;
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+    margin-bottom: 18px;
+  }
+
+  .card-inner p {
+    color: #6d6875;
+    line-height: 1.85;
+    font-size: clamp(0.92rem, 3.4vw, 1.05rem);
+    margin-bottom: 22px;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #b56576;
+    cursor: pointer;
+    /* Увеличенная тач-зона для пальца */
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    touch-action: manipulation;
+  }
+
+  .close-btn:active { background: rgba(181, 101, 118, 0.15); }
+
+  /* Падающие лепестки */
+  .petal {
+    position: fixed;
+    top: -30px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    pointer-events: none;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+  }
+
+  /* Всплывающее сообщение при клике */
+  .click-msg {
+    position: fixed;
+    pointer-events: none;
+    color: #b56576;
+    font-size: 1rem;
+    font-weight: bold;
+    animation: floatAway 1.1s ease forwards;
+    z-index: 50;
+    white-space: nowrap;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+  }
+
+  @keyframes floatAway {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+  }
+
+  .signature {
+    margin-top: 18px;
+    font-style: italic;
+    color: #9d8189;
+    font-size: 0.88rem;
+  }
+
+  /* ====== Мобильные медиа-запросы ====== */
+  @media (max-width: 640px) {
+    body { padding-left: 10px; padding-right: 10px; }
+    .card { padding: 30px 20px; border-radius: 20px; }
+    h1 { margin-bottom: 12px; }
+    .subtitle { margin-bottom: 22px; }
+    .section { margin-top: 22px; padding-top: 18px; }
+    .btn { padding: 12px 22px; font-size: 0.95rem; width: 100%; }
+    .btn + .btn { margin-top: 8px; }
+    .game-area { height: 180px; }
+    .card-inner { padding: 32px 20px; }
+    /* меньше падающих лепестков на мобильных для производительности */
+    .petal:nth-child(n+13) { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 26px 16px; }
+    h1 { font-size: 1.5rem; }
+    .btn { font-size: 0.9rem; padding: 11px 18px; }
+    .game-area { height: 160px; }
+  }
+
+  /* Если пользователь предпочитает меньше анимаций (iOS Reduce Motion) */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .petal { display: none; }
+  }
+
+  /* Ландшафтная ориентация на телефоне */
+  @media (max-height: 500px) and (orientation: landscape) {
+    body { align-items: flex-start; padding-top: 10px; }
+    .card { padding: 20px; }
+    .section { margin-top: 16px; padding-top: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>С Днём Матери <span class="heart">💖</span></h1>
+  <p class="subtitle">
+    Мама — это человек, который любит нас раньше, чем мы появляемся на свет,
+    и верит в нас дольше, чем мы верим в себя.
+  </p>
+
+  <button class="btn" onclick="openCard()">💌 Открыть открытку</button>
+
+  <div class="section">
+    <h2>🌸 Тёплые слова для мамы</h2>
+    <div class="compliment-box" id="complimentBox">Нажми на кнопку — и получи комплимент 🌷</div>
+    <button class="btn btn-secondary" onclick="nextCompliment()">✨ Другой комплимент</button>
+  </div>
+
+  <div class="section">
+    <h2>🌳 Дерево любви</h2>
+    <div class="tree-area" id="treeArea">
+      <span style="color:#9d8189; font-size:0.92rem;">Поливай дерево — и оно расцветёт 🌱</span>
+    </div>
+    <button class="btn" onclick="addLeaf()">💧 Полить дерево (<span id="leafCount">0</span>/15)</button>
+  </div>
+
+  <div class="section">
+    <h2>💕 Поймай сердечки</h2>
+    <div class="game-area" id="gameArea">
+      <div class="game-score">Поймано: <span id="score">0</span></div>
+    </div>
+    <button class="btn btn-secondary" onclick="startGame()">🎮 Играть</button>
+  </div>
+
+  <div class="signature">— с любовью от всей семьи</div>
+</div>
+
+<div class="card-modal" id="cardModal">
+  <div class="card-inner">
+    <button class="close-btn" onclick="closeCard()" aria-label="Закрыть">✕</button>
+    <h3>Дорогая мама 💐</h3>
+    <p>
+      Спасибо за каждое утро, за каждый тёплый взгляд,<br>
+      за терпение и бесконечную заботу.<br><br>
+      Ты — сердце нашего дома, и мы тебя очень любим!<br>
+      С Днём Матери! 🌷
+    </p>
+    <button class="btn" onclick="closeCard()">💖 Спасибо, мама</button>
+  </div>
+</div>
+
+<script>
+/* ====== Меньше лепестков на мобильных (по ширине) ====== */
+const isMobile = window.matchMedia('(max-width: 640px)').matches;
+const petalCount = isMobile ? 10 : 22;
+const symbols = ['🌸', '🌷', '💮', '🌺', '🌹', '🤍', '💗'];
+for (let i = 0; i < petalCount; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (7 + Math.random() * 8) + 's';
+  p.style.animationDelay = (Math.random() * 8) + 's';
+  p.style.fontSize = (14 + Math.random() * 14) + 'px';
+  document.body.appendChild(p);
+}
+
+/* ====== Открытка ====== */
+function openCard()  { document.getElementById('cardModal').classList.add('open'); }
+function closeCard() { document.getElementById('cardModal').classList.remove('open'); }
+
+/* ====== Генератор комплиментов ====== */
+const compliments = [
+  "Мама, твоя улыбка согревает даже в самый холодный день ☀️",
+  "Ты — мой самый надёжный тыл и самая большая поддержка 🤗",
+  "Спасибо, что всегда веришь в меня 💫",
+  "Твои объятия — лучшее лекарство от всех невзгод 💗",
+  "Ты умеешь всё — и даже немного больше 🌟",
+  "Рядом с тобой мир становится добрее 🌈",
+  "Мама, ты — мой пример силы и нежности 🌷",
+  "Твоя любовь — самый ценный подарок в моей жизни 🎁",
+  "Я горжусь, что ты моя мама 💐",
+  "Спасибо за завтраки, советы и бесконечное терпение ☕"
+];
+let lastCompliment = -1;
+function nextCompliment() {
+  const box = document.getElementById('complimentBox');
+  box.classList.add('fade');
+  setTimeout(() => {
+    let idx;
+    do { idx = Math.floor(Math.random() * compliments.length); }
+    while (idx === lastCompliment && compliments.length > 1);
+    lastCompliment = idx;
+    box.textContent = compliments[idx];
+    box.classList.remove('fade');
+  }, 350);
+}
+
+/* ====== Дерево любви ====== */
+let leaves = 0;
+const leafEmojis = ['🌿', '🍃', '🌸', '🌺', '🌷', '💐'];
+function addLeaf() {
+  if (leaves >= 15) return;
+  const area = document.getElementById('treeArea');
+  if (leaves === 0) area.innerHTML = '';
+  const el = document.createElement('span');
+  el.className = 'leaf';
+  el.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+  area.appendChild(el);
+  leaves++;
+  document.getElementById('leafCount').textContent = leaves;
+  if (leaves === 15) {
+    const msg = document.createElement('div');
+    msg.textContent = '🌈 Дерево расцвело! Любовь растёт 💚';
+    msg.style.cssText = 'width:100%; color:#b56576; font-weight:bold; margin-top:8px; animation:pop 0.6s ease;';
+    area.appendChild(msg);
+  }
+}
+
+/* ====== Мини-игра «Поймай сердечки» — оптимизировано под тач ====== */
+let score = 0;
+let gameInterval = null;
+let gameTimeout = null;
+const gameArea = document.getElementById('gameArea');
+const scoreEl = document.getElementById('score');
+
+function startGame() {
+  if (gameInterval) clearInterval(gameInterval);
+  if (gameTimeout) clearTimeout(gameTimeout);
+
+  score = 0;
+  scoreEl.textContent = 0;
+
+  // очистим старые сердечки и оставим счётчик
+  [...gameArea.querySelectorAll('.heart-target, .game-overlay')].forEach(el => el.remove());
+
+  gameInterval = setInterval(spawnHeart, isMobile ? 700 : 600);
+
+  gameTimeout = setTimeout(() => {
+    clearInterval(gameInterval);
+    gameInterval = null;
+    const done = document.createElement('div');
+    done.className = 'game-overlay';
+    done.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.7); font-size:1rem; color:#b56576; font-weight:bold; text-align:center; padding:20px;';
+    done.textContent = `Игра окончена! Поймано: ${score} 💖`;
+    gameArea.appendChild(done);
+    setTimeout(() => done.remove(), 2500);
+  }, 15000);
+}
+
+function spawnHeart() {
+  if (!gameInterval) return;
+  const h = document.createElement('div');
+  h.className = 'heart-target';
+  const isBonus = Math.random() < 0.2;
+  h.textContent = isBonus ? '💝' : '💖';
+  const size = 26 + Math.random() * 18;
+  h.style.fontSize = size + 'px';
+  // учтём padding-зону клика
+  const areaW = gameArea.clientWidth;
+  h.style.left = Math.random() * (areaW - size - 20) + 'px';
+  h.style.bottom = '0px';
+
+  const bonus = isBonus ? 3 : 1;
+  const handler = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    score += bonus;
+    scoreEl.textContent = score;
+    h.textContent = bonus === 3 ? '✨+3' : '+1';
+    h.style.pointerEvents = 'none';
+    setTimeout(() => h.remove(), 200);
+  };
+  // pointerdown срабатывает быстрее и точнее на мобильных
+  h.addEventListener('pointerdown', handler);
+  gameArea.appendChild(h);
+  setTimeout(() => h.remove(), 3000);
+}
+
+/* ====== Всплывающие сообщения при клике/тапе ====== */
+const clickWords = ['💖', '🌸', 'мама ❤️', '✨', 'люблю 💐', '🌷', '💕', 'спасибо 🌺'];
+document.body.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button') || e.target.closest('.card-modal') || e.target.closest('.heart-target') || e.target.closest('.game-area')) return;
+  const msg = document.createElement('div');
+  msg.className = 'click-msg';
+  msg.textContent = clickWords[Math.floor(Math.random() * clickWords.length)];
+  msg.style.left = (e.clientX - 20) + 'px';
+  msg.style.top  = (e.clientY - 24) + 'px';
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 1100);
+});
+
+/* Закрытие модалки по клику на фон */
+document.getElementById('cardModal').addEventListener('click', (e) => {
+  if (e.target.id === 'cardModal') closeCard();
+});
+</script>
+</body>
+</html>
